@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Manager — AWS Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🎓 Student Manager</a>
+      <nav class="nav">
+        <button id="theme-toggle" class="theme-toggle" title="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Stats dashboard -->
+    <section class="stats" id="stats"></section>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Students</h2>
+        <div class="panel-actions">
+          <input id="search" type="search" class="search-input" placeholder="🔍 Search by name, ID, or course..." />
+          <button class="btn btn-ghost" id="export-btn" title="Download students as CSV">⬇️ Export CSV</button>
+          <label class="btn btn-ghost" title="Import students from CSV">⬆️ Import CSV
+            <input id="import-input" type="file" accept=".csv,text/csv" hidden />
+          </label>
+          <button class="btn btn-primary" onclick="openForm()">+ Add Student</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="student-table">
+          <thead>
+            <tr>
+              <th data-sort="id">ID</th>
+              <th data-sort="name">Name</th>
+              <th data-sort="course">Course</th>
+              <th data-sort="grade">Grade</th>
+              <th data-sort="attendance">Attendance</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="student-body"></tbody>
+        </table>
+        <p id="empty-msg" class="empty" style="display:none;">No students found.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add/Edit modal -->
+  <div id="student-modal" class="modal">
+    <div class="modal-body">
+      <button class="modal-close" onclick="closeForm()">✕</button>
+      <h2 id="form-title">Add Student</h2>
+      <form id="student-form" class="student-form">
+        <input type="hidden" name="id" />
+        <label>Full name<input type="text" name="name" required placeholder="Aisha Khan" /></label>
+        <div class="form-row">
+          <label>Course
+            <select name="course" required>
+              <option value="">Select…</option>
+              <option>Computer Science</option>
+              <option>Mathematics</option>
+              <option>Physics</option>
+              <option>Biology</option>
+              <option>Business</option>
+            </select>
+          </label>
+          <label>Grade (%)<input type="number" name="grade" min="0" max="100" required placeholder="85" /></label>
+        </div>
+        <label>Attendance (%)<input type="number" name="attendance" min="0" max="100" required placeholder="92" /></label>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;">Save Student</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Student Manager — a static demo · Deployable on AWS S3 &amp; Amplify</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
